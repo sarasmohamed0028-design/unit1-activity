@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 Activity – Computers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:    #2563EB;
+    --teal:    #0D9488;
+    --yellow:  #F59E0B;
+    --pink:    #EC4899;
+    --green:   #22C55E;
+    --red:     #EF4444;
+    --bg:      #F0F6FF;
+    --card:    #FFFFFF;
+    --text:    #1E293B;
+    --muted:   #64748B;
+    --radius:  14px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1D4ED8 0%, #7C3AED 100%);
+    color: #fff;
+    text-align: center;
+    padding: 32px 20px 28px;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-bottom: 10px;
+  }
+  header h1 { font-size: clamp(22px, 5vw, 34px); font-weight: 900; line-height: 1.2; }
+  header p  { font-size: 15px; opacity: .85; margin-top: 6px; }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,.25);
+    border-radius: 99px;
+    height: 8px;
+    margin: 18px auto 0;
+    max-width: 340px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: #fff;
+    width: 0%;
+    transition: width .5s ease;
+  }
+  .progress-label {
+    font-size: 13px;
+    opacity: .8;
+    margin-top: 6px;
+  }
+
+  /* ── WRAPPER ── */
+  main { max-width: 680px; margin: 0 auto; padding: 28px 16px 0; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+  .section-title .dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    padding: 22px 20px;
+    margin-bottom: 28px;
+  }
+  .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 16px; }
+
+  /* ── Q1: MULTIPLE CHOICE ── */
+  .mc-question { margin-bottom: 20px; }
+  .mc-question p { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .mc-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc-btn {
+    border: 2.5px solid #CBD5E1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .mc-btn:hover { border-color: var(--blue); background: #EFF6FF; }
+  .mc-btn.correct  { border-color: var(--green); background: #F0FDF4; color: #15803D; }
+  .mc-btn.wrong    { border-color: var(--red);   background: #FEF2F2; color: #B91C1C; }
+  .mc-btn.reveal-correct { border-color: var(--green); background: #F0FDF4; color: #15803D; }
+  .mc-btn:disabled { cursor: default; }
+
+  /* ── Q2: DRAG & DROP ── */
+  .drag-items { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .drag-chip {
+    background: #EFF6FF;
+    border: 2px solid #BFDBFE;
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    transition: all .15s;
+  }
+  .drag-chip:active { cursor: grabbing; opacity: .7; }
+  .drag-chip.placed { opacity: .35; cursor: default; pointer-events: none; }
+
+  .drop-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .drop-zone {
+    min-height: 90px;
+    border-radius: var(--radius);
+    border: 2.5px dashed #CBD5E1;
+    padding: 10px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
+  }
+  .drop-zone.over  { border-color: var(--blue); background: #EFF6FF; }
+  .drop-zone h3    { font-size: 13px; font-weight: 800; width: 100%; margin-bottom: 4px; }
+  .drop-zone.input-zone  h3 { color: var(--teal); }
+  .drop-zone.output-zone h3 { color: var(--pink); }
+
+  .placed-chip {
+    border-radius: 99px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    animation: popIn .2s ease;
+  }
+  .placed-chip.correct-chip { background: #D1FAE5; color: #065F46; }
+  .placed-chip.wrong-chip   { background: #FEE2E2; color: #991B1B; }
+
+  /* ── Q3: FILL-IN ── */
+  .fill-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .fill-row label { font-size: 15px; font-weight: 600; flex: 1 1 200px; }
+  .fill-input {
+    border: 2.5px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    width: 140px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .fill-input:focus { border-color: var(--blue); }
+  .fill-input.correct { border-color: var(--green); background: #F0FDF4; color: #15803D; }
+  .fill-input.wrong   { border-color: var(--red);   background: #FEF2F2; color: #B91C1C; }
+
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
+  .word-bank span { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .word-pill {
+    background: #DBEAFE;
+    color: var(--blue);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* ── Q4: SORT HABITS ── */
+  .habit-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .habit-tag {
+    background: #F1F5F9;
+    border: 2px solid #E2E8F0;
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .habit-tag:hover { border-color: var(--blue); background: #EFF6FF; }
+  .habit-tag.selected-good { background: #D1FAE5; border-color: var(--green); color: #065F46; }
+  .habit-tag.selected-bad  { background: #FEE2E2; border-color: var(--red);   color: #991B1B; }
+
+  .habit-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .habit-box {
+    border-radius: var(--radius);
+    border: 2.5px dashed #CBD5E1;
+    min-height: 80px;
+    padding: 10px;
+  }
+  .habit-box h3 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .habit-box.good-box h3 { color: var(--green); }
+  .habit-box.bad-box  h3 { color: var(--red); }
+  .habit-box-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hb-chip {
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hb-chip.good { background: #D1FAE5; color: #065F46; }
+  .hb-chip.bad  { background: #FEE2E2; color: #991B1B; }
+
+  /* ── SUBMIT / RESULT ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px;
+    border: none; border-radius: 99px;
+    font-family: inherit; font-size: 15px; font-weight: 800;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-blue   { background: var(--blue);   color: #fff; }
+  .btn-green  { background: var(--green);  color: #fff; }
+  .btn-teal   { background: var(--teal);   color: #fff; }
+
+  .result-box {
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    margin-top: 24px;
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-box.great { background: #D1FAE5; }
+  .result-box.good  { background: #FEF9C3; }
+  .result-box.try   { background: #FEE2E2; }
+  .result-box .score { font-size: 40px; font-weight: 900; }
+  .result-box p { font-size: 15px; font-weight: 700; margin-top: 6px; }
+
+  /* ── BUTTONS ROW ── */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+
+  /* ── FEEDBACK TAG ── */
+  .fb { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-left: 6px; }
+  .fb.ok  { background: #D1FAE5; color: #065F46; }
+  .fb.err { background: #FEE2E2; color: #991B1B; }
+
+  @keyframes popIn {
+    from { transform: scale(.7); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .drop-zones, .habit-boxes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Unit 1 · Computer Basics</div>
+  <h1>🖥️ Computer Skills Activity</h1>
+  <p>4 fun activities – answer them all!</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <p class="progress-label" id="progressLabel">0 of 4 done</p>
+</header>
+
+<main>
+
+  <!-- ══ ACTIVITY 1: MULTIPLE CHOICE ══ -->
+  <div class="section-title"><span class="dot">1</span> Parts of the Computer</div>
+  <div class="card" id="card1">
+    <h2>Circle the correct answer 🎯</h2>
+
+    <div class="mc-question" id="mcq1">
+      <p>1. What is the <strong>brain</strong> of the computer?</p>
+      <div class="mc-options">
+        <button class="mc-btn" onclick="answerMC('mcq1',this,'wrong')">🖥️ Monitor</button>
+        <button class="mc-btn" onclick="answerMC('mcq1',this,'correct')">🧠 System Unit (CPU)</button>
+        <button class="mc-btn" onclick="answerMC('mcq1',this,'wrong')">🖨️ Printer</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mcq2">
+      <p>2. Which part lets you <strong>type words</strong>?</p>
+      <div class="mc-options">
+        <button class="mc-btn" onclick="answerMC('mcq2',this,'wrong')">🖱️ Mouse</button>
+        <button class="mc-btn" onclick="answerMC('mcq2',this,'correct')">⌨️ Keyboard</button>
+        <button class="mc-btn" onclick="answerMC('mcq2',this,'wrong')">🔊 Speakers</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mcq3">
+      <p>3. The monitor is an <strong>output</strong> device because it…</p>
+      <div class="mc-options">
+        <button class="mc-btn" onclick="answerMC('mcq3',this,'wrong')">Sends info <em>to</em> the computer</button>
+        <button class="mc-btn" onclick="answerMC('mcq3',this,'correct')">Shows info <em>from</em> the computer</button>
+        <button class="mc-btn" onclick="answerMC('mcq3',this,'wrong')">Stores all the programs</button>
+      </div>
+    </div>
+
+    <div class="mc-question" id="mcq4">
+      <p>4. What should you do if something online makes you feel scared?</p>
+      <div class="mc-options">
+        <button class="mc-btn" onclick="answerMC('mcq4',this,'wrong')">Ignore it</button>
+        <button class="mc-btn" onclick="answerMC('mcq4',this,'correct')">Tell a trusted adult</button>
+        <button class="mc-btn" onclick="answerMC('mcq4',this,'wrong')">Keep browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ACTIVITY 2: DRAG & DROP ══ -->
+  <div class="section-title"><span class="dot" style="background:var(--teal)">2</span> Input or Output?</div>
+  <div class="card" id="card2">
+    <h2>Drag each device to the right box 🔀</h2>
+    <div class="drag-items" id="dragItems">
+      <div class="drag-chip" draggable="true" data-device="Keyboard"    data-answer="input"  ondragstart="dragStart(event)">⌨️ Keyboard</div>
+      <div class="drag-chip" draggable="true" data-device="Monitor"     data-answer="output" ondragstart="dragStart(event)">🖥️ Monitor</div>
+      <div class="drag-chip" draggable="true" data-device="Mouse"       data-answer="input"  ondragstart="dragStart(event)">🖱️ Mouse</div>
+      <div class="drag-chip" draggable="true" data-device="Printer"     data-answer="output" ondragstart="dragStart(event)">🖨️ Printer</div>
+      <div class="drag-chip" draggable="true" data-device="Microphone"  data-answer="input"  ondragstart="dragStart(event)">🎤 Microphone</div>
+      <div class="drag-chip" draggable="true" data-device="Speakers"    data-answer="output" ondragstart="dragStart(event)">🔊 Speakers</div>
+    </div>
+    <div class="drop-zones">
+      <div class="drop-zone input-zone" id="inputZone"
+           ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropItem(event,'input')">
+        <h3>📥 INPUT DEVICES</h3>
+      </div>
+      <div class="drop-zone output-zone" id="outputZone"
+           ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropItem(event,'output')">
+        <h3>📤 OUTPUT DEVICES</h3>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-teal" onclick="checkDrag()">✅ Check Answers</button>
+      <button class="btn" style="background:#F1F5F9;color:var(--text)" onclick="resetDrag()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- ══ ACTIVITY 3: FILL IN THE BLANKS ══ -->
+  <div class="section-title"><span class="dot" style="background:var(--yellow)">3</span> Complete the Sentence</div>
+  <div class="card" id="card3">
+    <h2>Choose a word from the box ✏️</h2>
+    <div class="word-bank">
+      <span>Word Bank:</span>
+      <span class="word-pill">adult</span>
+      <span class="word-pill">password</span>
+      <span class="word-pill">breaks</span>
+      <span class="word-pill">clean</span>
+      <span class="word-pill">cable</span>
+    </div>
+
+    <div class="fill-row">
+      <label>1. Keep food away to keep the computer <strong>_______</strong>.</label>
+      <input class="fill-input" id="f1" placeholder="type here" />
+    </div>
+    <div class="fill-row">
+      <label>2. Never share your <strong>_______</strong> with anyone.</label>
+      <input class="fill-input" id="f2" placeholder="type here" />
+    </div>
+    <div class="fill-row">
+      <label>3. When something feels wrong online, tell a trusted <strong>_______</strong>.</label>
+      <input class="fill-input" id="f3" placeholder="type here" />
+    </div>
+    <div class="fill-row">
+      <label>4. Unplug by holding the <strong>_______</strong>, not the wire.</label>
+      <input class="fill-input" id="f4" placeholder="type here" />
+    </div>
+    <div class="fill-row">
+      <label>5. To protect your eyes, take short <strong>_______</strong> every 20 minutes.</label>
+      <input class="fill-input" id="f5" placeholder="type here" />
+    </div>
+
+    <div class="btn-row" style="margin-top:6px">
+      <button class="btn btn-blue" onclick="checkFill()">✅ Check</button>
+      <button class="btn" style="background:#F1F5F9;color:var(--text)" onclick="resetFill()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- ══ ACTIVITY 4: SORT THE HABITS ══ -->
+  <div class="section-title"><span class="dot" style="background:var(--pink)">4</span> Sort the Habits</div>
+  <div class="card" id="card4">
+    <h2>Tap each habit to sort it 🗂️</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Tap once → Good Habit &nbsp;|&nbsp; Tap again → Bad Habit &nbsp;|&nbsp; Tap again → Remove</p>
+    <div class="habit-tags" id="habitTags">
+      <span class="habit-tag" onclick="cycleHabit(this,'bad')"  data-label="Eating near the keyboard">🍕 Eating near keyboard</span>
+      <span class="habit-tag" onclick="cycleHabit(this,'good')" data-label="Keeping the screen clean">🧹 Keeping screen clean</span>
+      <span class="habit-tag" onclick="cycleHabit(this,'bad')"  data-label="Sharing your password">🔓 Sharing password</span>
+      <span class="habit-tag" onclick="cycleHabit(this,'bad')"  data-label="Clicking strange links">🖱️ Clicking strange links</span>
+      <span class="habit-tag" onclick="cycleHabit(this,'good')" data-label="Asking a parent before going online">👨‍👩‍👧 Asking parent first</span>
+      <span class="habit-tag" onclick="cycleHabit(this,'good')" data-label="Taking eye breaks">👀 Taking eye breaks</span>
+    </div>
+    <div class="habit-boxes">
+      <div class="habit-box good-box">
+        <h3>✅ Safe &amp; Good Habit</h3>
+        <div class="habit-box-items" id="goodBox"></div>
+      </div>
+      <div class="habit-box bad-box">
+        <h3>❌ Unsafe / Bad Habit</h3>
+        <div class="habit-box-items" id="badBox"></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-blue" onclick="checkHabits()">✅ Check</button>
+      <button class="btn" style="background:#F1F5F9;color:var(--text)" onclick="resetHabits()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- ══ FINAL RESULT ══ -->
+  <div class="btn-row">
+    <button class="btn btn-green" onclick="showResult()" style="font-size:17px;padding:14px 36px">🎉 See My Score!</button>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <div class="score" id="scoreText"></div>
+    <p id="scoreMsg"></p>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn" style="background:#6366F1;color:#fff" onclick="location.reload()">🔄 Try Again</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ── PROGRESS ──
+const totalActivities = 4;
+const done = { a1: false, a2: false, a3: false, a4: false };
+
+function updateProgress() {
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById('progressFill').style.width = (n / totalActivities * 100) + '%';
+  document.getElementById('progressLabel').textContent = n + ' of ' + totalActivities + ' done';
+}
+
+// ── ACTIVITY 1: MULTIPLE CHOICE ──
+const mcAnswered = {};
+function answerMC(id, btn, result) {
+  if (mcAnswered[id]) return;
+  mcAnswered[id] = true;
+  const allBtns = btn.closest('.mc-options').querySelectorAll('.mc-btn');
+  allBtns.forEach(b => b.disabled = true);
+  if (result === 'correct') {
+    btn.classList.add('correct');
+    btn.innerHTML = '✅ ' + btn.textContent;
+  } else {
+    btn.classList.add('wrong');
+    btn.innerHTML = '❌ ' + btn.textContent;
+    // reveal correct
+    allBtns.forEach(b => {
+      if (!b.classList.contains('wrong')) b.classList.add('reveal-correct');
+    });
+  }
+  // mark done when all 4 answered
+  if (Object.keys(mcAnswered).length === 4) {
+    done.a1 = true; updateProgress();
+  }
+}
+
+// ── ACTIVITY 2: DRAG & DROP ──
+let dragging = null;
+function dragStart(e) {
+  dragging = e.currentTarget;
+  e.dataTransfer.effectAllowed = 'move';
+}
+function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('over'); }
+function dropItem(e, zone) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  if (!dragging) return;
+  dragging.classList.add('placed');
+  const chip = document.createElement('div');
+  chip.className = 'placed-chip';
+  chip.textContent = dragging.textContent.trim();
+  chip.dataset.answer = dragging.dataset.answer;
+  chip.dataset.zone = zone;
+  e.currentTarget.appendChild(chip);
+  dragging = null;
+}
+function checkDrag() {
+  const allPlaced = document.querySelectorAll('.placed-chip');
+  allPlaced.forEach(chip => {
+    chip.classList.remove('correct-chip','wrong-chip');
+    chip.classList.add(chip.dataset.answer === chip.dataset.zone ? 'correct-chip' : 'wrong-chip');
+  });
+  if (allPlaced.length === 6) { done.a2 = true; updateProgress(); }
+}
+function resetDrag() {
+  document.querySelectorAll('.placed-chip').forEach(c => c.remove());
+  document.querySelectorAll('.drag-chip').forEach(c => c.classList.remove('placed'));
+  done.a2 = false; updateProgress();
+}
+
+// ── ACTIVITY 3: FILL IN ──
+const fillAnswers = { f1:'clean', f2:'password', f3:'adult', f4:'cable', f5:'breaks' };
+function checkFill() {
+  let all = true;
+  for (const [id, ans] of Object.entries(fillAnswers)) {
+    const inp = document.getElementById(id);
+    inp.classList.remove('correct','wrong');
+    const val = inp.value.trim().toLowerCase();
+    if (val === ans) { inp.classList.add('correct'); }
+    else { inp.classList.add('wrong'); all = false; }
+  }
+  if (all) { done.a3 = true; updateProgress(); }
+}
+function resetFill() {
+  Object.keys(fillAnswers).forEach(id => {
+    const inp = document.getElementById(id);
+    inp.value = ''; inp.classList.remove('correct','wrong');
+  });
+  done.a3 = false; updateProgress();
+}
+
+// ── ACTIVITY 4: HABITS ──
+const habitCorrect = {
+  'Eating near the keyboard': 'bad',
+  'Keeping the screen clean': 'good',
+  'Sharing your password': 'bad',
+  'Clicking strange links': 'bad',
+  'Asking a parent before going online': 'good',
+  'Taking eye breaks': 'good',
+};
+const habitState = {};
+
+function cycleHabit(el, _ignored) {
+  const label = el.dataset.label;
+  const cur = habitState[label] || 'none';
+  // Remove from boxes
+  document.querySelectorAll('#goodBox .hb-chip, #badBox .hb-chip').forEach(c => {
+    if (c.dataset.label === label) c.remove();
+  });
+  if (cur === 'none' || cur === 'bad') {
+    habitState[label] = 'good';
+    el.className = 'habit-tag selected-good';
+    const chip = document.createElement('div');
+    chip.className = 'hb-chip good'; chip.textContent = el.textContent;
+    chip.dataset.label = label;
+    document.getElementById('goodBox').appendChild(chip);
+  } else if (cur === 'good') {
+    habitState[label] = 'bad';
+    el.className = 'habit-tag selected-bad';
+    const chip = document.createElement('div');
+    chip.className = 'hb-chip bad'; chip.textContent = el.textContent;
+    chip.dataset.label = label;
+    document.getElementById('badBox').appendChild(chip);
+  } else {
+    habitState[label] = 'none';
+    el.className = 'habit-tag';
+  }
+}
+function checkHabits() {
+  let correct = 0, total = Object.keys(habitCorrect).length;
+  for (const [label, ans] of Object.entries(habitCorrect)) {
+    if (habitState[label] === ans) correct++;
+  }
+  if (correct === total) { done.a4 = true; updateProgress(); }
+  alert('You got ' + correct + ' out of ' + total + ' habits correct!');
+}
+function resetHabits() {
+  Object.keys(habitState).forEach(k => delete habitState[k]);
+  document.querySelectorAll('.habit-tag').forEach(t => t.className = 'habit-tag');
+  document.getElementById('goodBox').innerHTML = '';
+  document.getElementById('badBox').innerHTML = '';
+  done.a4 = false; updateProgress();
+}
+
+// ── FINAL SCORE ──
+function showResult() {
+  const n = Object.values(done).filter(Boolean).length;
+  const box = document.getElementById('resultBox');
+  const scoreText = document.getElementById('scoreText');
+  const scoreMsg = document.getElementById('scoreMsg');
+  box.classList.remove('great','good','try','show');
+  scoreText.textContent = n + ' / 4';
+  if (n === 4) { box.classList.add('great'); scoreMsg.textContent = '🌟 Amazing! You completed all activities!'; }
+  else if (n >= 2) { box.classList.add('good'); scoreMsg.textContent = '👍 Good job! Try finishing the rest!'; }
+  else { box.classList.add('try'); scoreMsg.textContent = '💪 Keep trying – you can do it!'; }
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
